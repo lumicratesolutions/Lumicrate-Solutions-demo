@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumicrate Solutions | Premium Real Estate Lead Generation</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           CSS RESET & VARIABLES (LIGHT PREMIUM EDITORIAL THEME)
+           ========================================================================== */
+        :root {
+            /* Light theme palette based on the screenshot */
+            --bg-color: #ffffff;
+            --surface-color: #F7F6F2; /* Soft warm beige/gray */
+            --surface-light: #ffffff;
+            --border-color: #E5E5E5;
+            --border-hover: #D1D1D1;
+            
+            /* Text colors */
+            --text-primary: #111310; /* Very dark charcoal, almost black */
+            --text-secondary: #575C4E; /* Muted olive/gray for paragraphs */
+            
+            /* Accents */
+            --accent-color: #111310; /* Black for primary buttons */
+            --accent-hover: #384835; /* Dark muted green on hover */
+            
+            --transition-speed: 0.4s;
+            
+            /* Modern large border radii */
+            --radius-xl: 32px;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-pill: 100px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        body {
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ==========================================================================
+           TYPOGRAPHY & UTILITIES
+           ========================================================================== */
+        h1, h2, h3, h4 {
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-size: clamp(3.5rem, 7vw, 6.5rem);
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            max-width: 900px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-weight: 400;
+            font-size: 1.05rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* Editorial Eyebrow Labels (e.g., /WHY CHOOSE US) */
+        .eyebrow {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all var(--transition-speed) ease;
+            cursor: pointer;
+            border-radius: var(--radius-pill);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: 1px solid var(--accent-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-primary);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+
+        /* ==========================================================================
+           TOP NAVIGATION (Matches clean white header in screenshot)
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            transition: border-bottom 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--text-primary);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-secondary);
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* ==========================================================================
+           HERO SECTION
+           ========================================================================== */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 150px;
+            padding-bottom: 4rem;
+        }
+
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: end;
+        }
+
+        .hero-right {
+            padding-bottom: 1rem;
+            max-width: 400px;
+        }
+
+        .hero-right p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Large block visual to mimic the container block in the screenshot */
+        .hero-visual {
+            margin-top: 5rem;
+            width: 100%;
+            height: 50vh;
+            background-color: var(--surface-color);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .hero-visual::after {
+            content: "LUMICRATE";
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            font-size: 4rem;
+            font-weight: 700;
+            color: rgba(0,0,0,0.03);
+            letter-spacing: -0.02em;
+        }
+
+        /* ==========================================================================
+           COMMON BENTO/CARD STYLES
+           ========================================================================== */
+        section {
+            padding: 8rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        /* Remove top border from first section after hero */
+        #problem { border-top: none; }
+
+        .card {
+            background-color: var(--surface-light);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            transition: border-color var(--transition-speed) ease;
+        }
+
+        .card:hover {
+            border-color: var(--text-primary);
+        }
+
+        .icon-minimal {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .icon-minimal svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-primary);
+            stroke-width: 1.5;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .card p {
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           PROBLEM SECTION (Mimicking "Why Choose Us" Grid)
+           ========================================================================== */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .problem-item {
+            padding-right: 1rem;
+        }
+
+        /* ==========================================================================
+           SOLUTION SECTION (BENTO GRID)
+           ========================================================================== */
+        .solution-section {
+            background-color: var(--surface-color);
+            border-top: none;
+        }
+           
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        /* Dark High-Contrast Card */
+        .bento-card-dark {
+            grid-column: span 2;
+            background-color: var(--text-primary);
+            color: #ffffff;
+            border: none;
+        }
+        
+        .bento-card-dark h3, .bento-card-dark .eyebrow {
+            color: #ffffff;
+        }
+        
+        .bento-card-dark p {
+            color: #A0A0A0;
+        }
+        
+        .bento-card-dark .icon-minimal svg {
+            stroke: #ffffff;
+        }
+
+        .bento-card-square {
+            grid-column: span 1;
+            background-color: var(--bg-color);
+        }
+
+        .bento-card-full {
+            grid-column: span 3;
+            background-color: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+        }
+
+        .bento-card-full .content {
+            flex: 1;
+        }
+
+        .bento-card-full .visual {
+            flex: 1;
+            height: 100%;
+            min-height: 250px;
+            background: var(--surface-color);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        /* ==========================================================================
+           PROCESS & RESULTS
+           ========================================================================== */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .process-item {
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+        
+        .process-num {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* ==========================================================================
+           CTA SECTION (Dark High-Contrast block like screenshot)
+           ========================================================================== */
+        .cta-container {
+            background-color: var(--text-primary);
+            border-radius: var(--radius-xl);
+            padding: 8rem 4rem;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .cta-container h2 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+        }
+        
+        .cta-container p {
+            color: #A0A0A0;
+            max-width: 500px;
+        }
+        
+        .cta-container .btn-primary {
+            background-color: #ffffff;
+            color: var(--text-primary);
+            border-color: #ffffff;
+            white-space: nowrap;
+        }
+        
+        .cta-container .btn-primary:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* ==========================================================================
+           AI TOOL SECTION STYLES
+           ========================================================================== */
+        .ai-textarea {
+            width: 100%;
+            padding: 1.25rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background-color: var(--surface-light);
+            resize: vertical;
+            min-height: 120px;
+            margin-bottom: 1.5rem;
+            transition: border-color var(--transition-speed) ease;
+        }
+
+        .ai-textarea:focus {
+            outline: none;
+            border-color: var(--text-primary);
+        }
+
+        .ai-output-box {
+            display: none;
+            margin-top: 2rem;
+            padding: 2rem;
+            background-color: var(--surface-color);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        /* ==========================================================================
+           MODAL FORM STYLES
+           ========================================================================== */
+        .modal-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background-color: var(--surface-light);
+            margin-bottom: 1rem;
+            transition: border-color var(--transition-speed) ease;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: var(--text-primary);
+        }
+
+        /* ==========================================================================
+           FOOTER
+           ========================================================================== */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer .logo {
+            font-size: 1.25rem;
+        }
+
+        /* ==========================================================================
+           MODAL (Message Box)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(17, 19, 16, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 4rem 3rem;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--surface-color);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: #e0e0e0;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE DESIGN
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+            .problem-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem 2rem;
+            }
+            .hero-split {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                align-items: start;
+            }
+            .hero-right {
+                max-width: 100%;
+            }
+            .cta-container {
+                flex-direction: column;
+                text-align: center;
+                padding: 4rem 2rem;
+            }
+            .cta-container p {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 5rem 0;
+            }
+            .problem-grid, .bento-grid, .process-grid {
+                grid-template-columns: 1fr;
+            }
+            .bento-card-dark, .bento-card-square, .bento-card-full {
+                grid-column: span 1;
+            }
+            .bento-card-full {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            .bento-card-full .visual {
+                width: 100%;
+            }
+            .hero-visual {
+                height: 30vh;
+            }
+            footer {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-actions .btn-outline {
+                display: none;
+            }
+            .modal-content {
+                padding: 3rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">LUMICRATE</a>
+            <ul class="nav-links">
+                <li><a href="#problem">Problem</a></li>
+                <li><a href="#solution">Solutions</a></li>
+                <li><a href="#how-it-works">Process</a></li>
+                <li><a href="#results">Results</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-primary open-modal" style="padding: 0.6rem 1.5rem; font-size: 0.875rem;">Book a Free Strategy Call</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-split">
+                <div class="hero-left">
+                    <h1 class="fade-in">Get Consistent Seller Leads & Booked Calls Every Month</h1>
+                </div>
+                <div class="hero-right fade-in delay-1">
+                    <p>We help US real estate investors generate motivated seller leads and fill their pipeline without relying on expensive ads.</p>
+                    <button class="btn btn-primary open-modal">Book a Free Strategy Call</button>
+                </div>
+            </div>
+            
+            <div class="hero-visual fade-in delay-2">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Luxury Real Estate Property" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.9;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section (Mimicking 'Why Choose Us') -->
+    <section id="problem">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="eyebrow">/THE BOTTLENECK</span>
+                <h2>The biggest hurdles scaling your acquisitions</h2>
+            </div>
+            
+            <div class="problem-grid">
+                <div class="problem-item fade-in">
+                    <div class="icon-minimal">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </div>
+                    <h3>Expensive Ads</h3>
+                    <p>Pouring money into Facebook and Google ads only to get low-intent leads, tire-kickers, and terrible ROI.</p>
+                </div>
+                <div class="problem-item fade-in delay-1">
+                    <div class="icon-minimal">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <h3>Inconsistent Deal Flow</h3>
+                    <p>Riding the feast or famine rollercoaster. One great month followed by a completely dry pipeline.</p>
+                </div>
+                <div class="problem-item fade-in delay-2">
+                    <div class="icon-minimal">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h3>Wasted Time Prospecting</h3>
+                    <p>Spending countless hours cold calling, texting, and driving for dollars instead of analyzing deals and closing.</p>
+                </div>
+                <div class="problem-item fade-in delay-2">
+                    <div class="icon-minimal">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <h3>Missed Deals</h3>
+                    <p>Losing out on lucrative properties because your follow-up systems are slow, manual, or non-existent.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section (Bento Grid) -->
+    <section id="solution" class="solution-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="eyebrow">/THE SOLUTION</span>
+                <h2>An acquisitions engine built for ROI</h2>
+            </div>
+
+            <div class="bento-grid">
+                <!-- Dark High Contrast Card -->
+                <div class="card bento-card-dark fade-in">
+                    <div class="icon-minimal">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>We Bring Motivated Sellers</h3>
+                    <p style="max-width: 400px;">We build proprietary lists of distressed properties, absentees, and high-equity owners specific to your local market—bypassing the crowded MLS.</p>
+                </div>
+                
+                <!-- Light Square Card -->
+                <div class="card bento-card-square fade-in delay-1">
+                    <div class="icon-minimal">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                    </div>
+                    <h3>We Qualify Every Lead</h3>
+                    <p>No tire-kickers or retail buyers. We rigorously pre-vet every prospect to ensure genuine motivation and timeline to sell.</p>
+                </div>
+
+                <!-- Full Width Bottom Card -->
+                <div class="card bento-card-full fade-in delay-2">
+                    <div class="content">
+                        <span class="eyebrow">/DIRECT HANDOFF</span>
+                        <h3>We Book Calls On Your Calendar</h3>
+                        <p style="max-width: 500px;">Qualified, warm prospects are booked directly onto your calendar. All you do is review the property details, show up to the call, and make your offer.</p>
+                        <button class="btn btn-outline open-modal" style="margin-top: 2rem;">Book a Free Strategy Call</button>
+                    </div>
+                    <div class="visual" style="overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Modern interior consultation" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="eyebrow">/THE PROCESS</span>
+                <h2>A simple, results-focused system</h2>
+            </div>
+            
+            <div class="process-grid">
+                <div class="process-item fade-in">
+                    <span class="process-num">01</span>
+                    <h3>Targeted Outreach</h3>
+                    <p>We deploy omni-channel campaigns using battle-tested messaging that grabs attention and initiates conversations with off-market owners.</p>
+                </div>
+                <div class="process-item fade-in delay-1">
+                    <span class="process-num">02</span>
+                    <h3>Lead Qualification</h3>
+                    <p>Our acquisition specialists engage with respondents, asking the right questions to gauge motivation, property condition, and asking price.</p>
+                </div>
+                <div class="process-item fade-in delay-2">
+                    <span class="process-num">03</span>
+                    <h3>Direct Booking</h3>
+                    <p>Once a seller is qualified and ready to talk numbers, we seamlessly book the consultation directly into your calendar. You just close.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Tool Section (Powered by Gemini) -->
+    <section id="ai-tool" style="background-color: var(--surface-color); border-top: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="section-header fade-in text-center" style="max-width: 800px; margin-left: auto; margin-right: auto; text-align: center;">
+                <span class="eyebrow" style="text-align: center;">/FREE INVESTOR TOOL</span>
+                <h2 style="margin-left: auto; margin-right: auto;">Test Our Outreach Intelligence</h2>
+                <p style="margin-left: auto; margin-right: auto; margin-top: 1rem;">See how our systems engage distressed sellers. Enter a property scenario or a common seller objection to generate a battle-tested response instantly using AI.</p>
+            </div>
+            
+            <div class="card fade-in" style="max-width: 800px; margin: 0 auto; background-color: var(--bg-color);">
+                <textarea id="ai-input" class="ai-textarea" placeholder="e.g., '3 bed 2 bath probate property, owner lives out of state' OR 'Seller says: I want to wait until spring to list it'"></textarea>
+                
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button id="btn-script" class="btn btn-primary">✨ Generate SMS Script</button>
+                    <button id="btn-objection" class="btn btn-outline">✨ Handle Objection</button>
+                </div>
+
+                <div id="ai-output-container" class="ai-output-box">
+                    <span class="eyebrow" style="font-size: 0.75rem; margin-bottom: 1rem;">/GENERATED RESPONSE</span>
+                    <div id="ai-output-text" style="white-space: pre-wrap; font-size: 1.05rem; color: var(--text-primary); font-weight: 500;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section (Dark High-Contrast block) -->
+    <section id="cta" style="border: none;">
+        <div class="container">
+            <div class="cta-container fade-in">
+                <div>
+                    <span class="eyebrow" style="color: #ffffff;">/NEXT STEPS</span>
+                    <h2>Stop Chasing Deals.<br>Let Deals Come To You.</h2>
+                    <p>Book your free strategy call and see how we can help you generate consistent seller leads in your market.</p>
+                </div>
+                <div>
+                    <button class="btn btn-primary open-modal" style="padding: 1.25rem 3rem; font-size: 1.125rem;">Book a Free Strategy Call</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <a href="#" class="logo">LUMICRATE</a>
+            <p style="font-size: 0.875rem;">&copy; 2026 Lumicrate Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content" id="modalContainer">
+            <button class="modal-close" id="closeModal">&times;</button>
+            
+            <!-- Step 1: Lead Capture Form -->
+            <div id="form-step">
+                <h3 style="font-size: 1.75rem; margin-bottom: 1rem;">Let's Talk Growth</h3>
+                <p style="margin-bottom: 2.5rem;">Schedule your strategy call to see how we generate qualified seller leads and booked calls for real estate investors.</p>
+                <form id="lead-form">
+                    <input type="text" id="lead-name" name="name" class="modal-input" placeholder="Your Full Name" required>
+                    <input type="email" id="lead-email" name="email" class="modal-input" placeholder="Your Email Address" required>
+                    <button type="submit" id="submitLeadBtn" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Continue to Booking</button>
+                </form>
+            </div>
+
+            <!-- Step 2: Calendly Widget -->
+            <div id="calendly-step" style="display: none; width: 100%; height: 600px; overflow: hidden; padding-top: 1rem;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendly External Script -->
+    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js"></script>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Sticky Navbar Scroll Effect
+            const header = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 2. Intersection Observer for Fade-in Animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(element => {
+                observer.observe(element);
+            });
+
+            // 3. Smooth Scrolling for Anchor Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerOffset = 90; // Account for fixed header height
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+            
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // 4. Modal & Form Logic
+            const modal = document.getElementById('bookingModal');
+            const openModalBtns = document.querySelectorAll('.open-modal');
+            const closeModalBtn = document.getElementById('closeModal');
+            
+            const formStep = document.getElementById('form-step');
+            const calendlyStep = document.getElementById('calendly-step');
+            const leadForm = document.getElementById('lead-form');
+            const submitLeadBtn = document.getElementById('submitLeadBtn');
+            const modalContainer = document.getElementById('modalContainer');
+
+            function openModal() {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; 
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                // Reset modal back to form step after animation completes
+                setTimeout(() => {
+                    formStep.style.display = 'block';
+                    calendlyStep.style.display = 'none';
+                    leadForm.reset();
+                    modalContainer.style.padding = '4rem 3rem'; // Reset padding
+                    calendlyStep.innerHTML = ''; // Clear calendly widget
+                }, 400);
+            }
+
+            openModalBtns.forEach(btn => {
+                btn.addEventListener('click', openModal);
+            });
+
+            closeModalBtn.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+            });
+
+            // Lead Capture Submission
+            leadForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('lead-name').value;
+                const email = document.getElementById('lead-email').value;
+                const originalBtnText = submitLeadBtn.innerText;
+                
+                submitLeadBtn.innerText = 'Submitting...';
+                submitLeadBtn.disabled = true;
+
+                try {
+                    const response = await fetch('https://formspree.io/f/xvgqneln', {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ name, email })
+                    });
+
+                    if (response.ok) {
+                        // Hide form, show Calendly widget container
+                        formStep.style.display = 'none';
+                        calendlyStep.style.display = 'block';
+                        
+                        // Adjust modal padding for better iframe fit
+                        modalContainer.style.padding = '2rem 1rem';
+                        
+                        // Initialize Calendly dynamically
+                        calendlyStep.innerHTML = '';
+                        window.Calendly.initInlineWidget({
+                            url: "https://calendly.com/lumicratesolutions-info/30min",
+                            parentElement: calendlyStep,
+                            prefill: {
+                                name: name,
+                                email: email
+                            }
+                        });
+                    } else {
+                        alert('Oops! There was a problem submitting your form. Please try again.');
+                    }
+                } catch (error) {
+                    alert('Oops! There was a network error. Please check your connection and try again.');
+                } finally {
+                    submitLeadBtn.innerText = originalBtnText;
+                    submitLeadBtn.disabled = false;
+                }
+            });
+
+            // 5. Gemini API Integration (AI Investor Tool)
+            const apiKey = ""; // API key is injected by the execution environment
+            const aiInput = document.getElementById('ai-input');
+            const btnScript = document.getElementById('btn-script');
+            const btnObjection = document.getElementById('btn-objection');
+            const outputContainer = document.getElementById('ai-output-container');
+            const outputText = document.getElementById('ai-output-text');
+
+            // Exponential backoff retry logic
+            const generateWithRetry = async (prompt, systemPrompt, retries = 5) => {
+                const delays = [1000, 2000, 4000, 8000, 16000];
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                };
+
+                for (let i = 0; i < retries; i++) {
+                    try {
+                        const response = await fetch(endpoint, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                        
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response generated.";
+                    } catch (error) {
+                        if (i === retries - 1) throw error;
+                        await new Promise(resolve => setTimeout(resolve, delays[i]));
+                    }
+                }
+            };
+
+            const handleAiRequest = async (type) => {
+                const inputText = aiInput.value.trim();
+                
+                if (!inputText) {
+                    // Flash the border to indicate input is required
+                    aiInput.style.borderColor = 'red';
+                    setTimeout(() => aiInput.style.borderColor = 'var(--border-color)', 1000);
+                    return;
+                }
+
+                // UI Loading State
+                outputContainer.style.display = 'block';
+                outputText.innerHTML = '<span style="color: var(--text-secondary);">✨ Generating response...</span>';
+                btnScript.disabled = true;
+                btnObjection.disabled = true;
+
+                let sysPrompt = "";
+                let userPrompt = "";
+
+                if (type === 'script') {
+                    sysPrompt = "You are an expert real estate acquisition manager and copywriter. Write a highly converting, professional, and very brief SMS outreach script to a potential motivated seller based on the property context provided. Keep it under 3 sentences. Be direct but polite. Do not use generic greetings like 'Dear homeowner'. Frame it to get a response.";
+                    userPrompt = `Context: ${inputText}`;
+                } else {
+                    sysPrompt = "You are an expert real estate closer. The user will provide a common seller objection. Provide a short, empathetic, but firm rebuttal script (1-2 sentences max) designed to overcome the objection, keep the deal moving forward, and secure a phone call or appointment.";
+                    userPrompt = `Objection: ${inputText}`;
+                }
+
+                try {
+                    const result = await generateWithRetry(userPrompt, sysPrompt);
+                    outputText.innerText = result;
+                } catch (error) {
+                    outputText.innerText = "Connection error. Please try again later.";
+                } finally {
+                    btnScript.disabled = false;
+                    btnObjection.disabled = false;
+                }
+            };
+
+            btnScript.addEventListener('click', () => handleAiRequest('script'));
+            btnObjection.addEventListener('click', () => handleAiRequest('objection'));
+        });
+    </script>
+</body>
+</html>
